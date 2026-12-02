@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build-macos:
     name: Test & Build DeskNote (macOS Apple Silicon)
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     env:
       CARGO_INCREMENTAL: 0
       CARGO_TERM_COLOR: always

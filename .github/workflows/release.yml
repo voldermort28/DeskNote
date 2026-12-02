@@ -17,7 +17,7 @@ permissions:
 jobs:
   build:
     name: Build (${{ matrix.arch }})
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     strategy:
       fail-fast: false
       matrix:
@@ -61,7 +61,7 @@ jobs:
           npm run build
 
       - name: Run Rust unit tests (native target)
-        if: matrix.arch == 'arm64'
+        if: matrix.arch == 'x64'
         run: cargo test --manifest-path src-tauri/Cargo.toml --locked
 
       - name: Build macOS DeskNote.app (${{ matrix.target }})
