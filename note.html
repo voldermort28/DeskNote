@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeskNote</title>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/note.css" />
+  </head>
+  <body>
+    <div id="note-shell" class="note-shell" data-color="yellow">
+      <header class="note-header" data-tauri-drag-region>
+        <div class="note-header-left">
+          <button
+            id="btn-note-new"
+            class="note-btn"
+            type="button"
+            title="Tạo ghi chú mới (⌘N)"
+            aria-label="Tạo ghi chú mới"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button
+            id="btn-note-hub"
+            class="note-btn"
+            type="button"
+            title="Mở App trung tâm DeskNote Hub (⌘L)"
+            aria-label="Mở App trung tâm"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2.8 4.2h10.4M2.8 8h10.4M2.8 11.8h7.2"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="note-drag-spacer" data-tauri-drag-region></div>
+
+        <div class="note-header-right">
+          <button
+            id="btn-note-pin"
+            class="note-btn pin-btn"
+            type="button"
+            title="Ghim nổi trên cùng"
+            aria-label="Ghim nổi trên cùng"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.1 2.1.4 2.2-1.2 1.2-2.2-2.2-2.6 2.6-.7-.7 2.6-2.6-2.2-2.2 1.2-1.2 2.2.4L8.1 4.5 7.5 3.1l1.4-1.4Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            id="btn-note-menu"
+            class="note-btn"
+            type="button"
+            title="Đổi màu & Tuỳ chọn"
+            aria-label="Mở menu tuỳ chọn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="3.5" cy="8" r="1.2" fill="currentColor" />
+              <circle cx="8" cy="8" r="1.2" fill="currentColor" />
+              <circle cx="12.5" cy="8" r="1.2" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button
+            id="btn-note-close"
+            class="note-btn close-btn"
+            type="button"
+            title="Đóng cửa sổ — vẫn giữ trong DeskNote Hub (⌘W)"
+            aria-label="Đóng cửa sổ ghi chú"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Windows Sticky Notes style top menu popover -->
+      <div id="note-menu-popover" class="note-menu-popover" popover="auto">
+        <div id="note-color-strip" class="note-color-strip" role="group" aria-label="Chọn màu ghi chú"></div>
+        <div focusgroup="menu nomemory" class="note-menu-actions" aria-label="Tuỳ chọn ghi chú">
+          <button id="act-pin" type="button" class="note-menu-item" role="menuitemcheckbox" aria-checked="false">
+            Ghim nổi trên cùng
+          </button>
+          <button id="act-hub" type="button" class="note-menu-item">
+            Mở App trung tâm (Hub)
+            <span class="hint" aria-hidden="true">⌘L</span>
+          </button>
+          <button id="act-apple" type="button" class="note-menu-item">
+            <span id="act-apple-label">Đẩy sang Apple Notes</span>
+          </button>
+          <hr />
+          <button id="act-delete" type="button" class="note-menu-item danger">
+            Xoá ghi chú
+          </button>
+        </div>
+      </div>
+
+      <main class="note-body">
+        <textarea
+          id="note-editor"
+          class="note-editor scroller"
+          placeholder="Viết ghi chú..."
+          spellcheck="true"
+        ></textarea>
+      </main>
+
+      <div id="note-status" class="note-status" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <script type="module" src="/src/note.ts"></script>
+  </body>
+</html>

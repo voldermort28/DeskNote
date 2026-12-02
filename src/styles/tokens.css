@@ -1,0 +1,122 @@
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Light & Dark surface palette for Central Hub */
+  --hub-bg-light: #f5f5f7;
+  --hub-bg-dark: #1d1d1f;
+  --hub-surface-light: #ffffff;
+  --hub-surface-dark: #2a2a2d;
+  --hub-surface-hover-light: #fafafa;
+  --hub-surface-hover-dark: #323236;
+  --hub-border-light: rgba(0, 0, 0, 0.09);
+  --hub-border-dark: rgba(255, 255, 255, 0.11);
+  --hub-text-light: #1d1d1f;
+  --hub-text-dark: #f5f5f7;
+  --hub-muted-light: #6e6e73;
+  --hub-muted-dark: #a1a1a6;
+  --hub-input-light: rgba(0, 0, 0, 0.055);
+  --hub-input-dark: rgba(255, 255, 255, 0.08);
+  --hub-accent-light: #d99b00;
+  --hub-accent-dark: #ffd447;
+  --hub-danger-light: #d93025;
+  --hub-danger-dark: #ff6b6b;
+  --hub-open-badge-light: #1a8917;
+  --hub-open-badge-dark: #57d163;
+  --scrollbar-thumb-light: rgba(0, 0, 0, 0.34);
+  --scrollbar-thumb-dark: rgba(255, 255, 255, 0.36);
+
+  /* Fallback tokens for older WebKit without light-dark() */
+  --hub-bg: var(--hub-bg-light);
+  --hub-surface: var(--hub-surface-light);
+  --hub-surface-hover: var(--hub-surface-hover-light);
+  --hub-border: var(--hub-border-light);
+  --hub-text: var(--hub-text-light);
+  --hub-muted: var(--hub-muted-light);
+  --hub-input: var(--hub-input-light);
+  --hub-accent: var(--hub-accent-light);
+  --hub-danger: var(--hub-danger-light);
+  --hub-open-badge: var(--hub-open-badge-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --scrollbar-track: transparent;
+
+  @media (prefers-color-scheme: dark) {
+    --hub-bg: var(--hub-bg-dark);
+    --hub-surface: var(--hub-surface-dark);
+    --hub-surface-hover: var(--hub-surface-hover-dark);
+    --hub-border: var(--hub-border-dark);
+    --hub-text: var(--hub-text-dark);
+    --hub-muted: var(--hub-muted-dark);
+    --hub-input: var(--hub-input-dark);
+    --hub-accent: var(--hub-accent-dark);
+    --hub-danger: var(--hub-danger-dark);
+    --hub-open-badge: var(--hub-open-badge-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --hub-bg: light-dark(var(--hub-bg-light), var(--hub-bg-dark));
+    --hub-surface: light-dark(var(--hub-surface-light), var(--hub-surface-dark));
+    --hub-surface-hover: light-dark(var(--hub-surface-hover-light), var(--hub-surface-hover-dark));
+    --hub-border: light-dark(var(--hub-border-light), var(--hub-border-dark));
+    --hub-text: light-dark(var(--hub-text-light), var(--hub-text-dark));
+    --hub-muted: light-dark(var(--hub-muted-light), var(--hub-muted-dark));
+    --hub-input: light-dark(var(--hub-input-light), var(--hub-input-dark));
+    --hub-accent: light-dark(var(--hub-accent-light), var(--hub-accent-dark));
+    --hub-danger: light-dark(var(--hub-danger-light), var(--hub-danger-dark));
+    --hub-open-badge: light-dark(var(--hub-open-badge-light), var(--hub-open-badge-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--hub-accent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Standard scrollbar styling + WebKit fallback (never transition scrollbar-color) */
+.scroller {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .scroller {
+    scrollbar-width: auto;
+  }
+
+  .scroller::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  .scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}

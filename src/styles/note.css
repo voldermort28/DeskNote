@@ -1,0 +1,265 @@
+html,
+body {
+  background: transparent;
+  overflow: hidden;
+}
+
+.note-shell {
+  --note-header-bg: #fff2ab;
+  --note-body-bg: #fff7d1;
+  --note-text: #2b2b2b;
+  --note-muted: #6e6642;
+  --note-hover: rgba(0, 0, 0, 0.08);
+  --note-border: rgba(130, 110, 30, 0.18);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.28);
+  --scrollbar-track: transparent;
+
+  color-scheme: light;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--note-body-bg);
+  color: var(--note-text);
+  border: 1px solid var(--note-border);
+  position: relative;
+}
+
+.note-shell[data-color="charcoal"] {
+  color-scheme: dark;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.34);
+}
+
+/* Windows Sticky Notes Top Bar */
+.note-header {
+  height: 36px;
+  flex: none;
+  background: var(--note-header-bg);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 2px;
+  user-select: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--note-border) 65%, transparent);
+}
+
+.note-header-left,
+.note-header-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.42;
+  transition: opacity 0.15s ease;
+}
+
+.note-shell:hover .note-header-left,
+.note-shell:hover .note-header-right,
+.note-shell:focus-within .note-header-left,
+.note-shell:focus-within .note-header-right,
+.note-shell.menu-open .note-header-left,
+.note-shell.menu-open .note-header-right {
+  opacity: 1;
+}
+
+.note-drag-spacer {
+  flex: 1;
+  height: 100%;
+  cursor: grab;
+}
+
+.note-drag-spacer:active {
+  cursor: grabbing;
+}
+
+.note-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--note-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.note-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.note-btn:hover {
+  background: var(--note-hover);
+}
+
+.pin-btn[aria-pressed="true"] {
+  background: var(--note-hover);
+  opacity: 1;
+}
+
+.pin-btn[aria-pressed="true"] svg path {
+  fill: currentColor;
+}
+
+/* Editor canvas */
+.note-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.note-editor {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--note-text);
+  padding: 12px 14px 16px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  caret-color: var(--note-text);
+}
+
+.note-editor::placeholder {
+  color: var(--note-muted);
+  opacity: 0.72;
+}
+
+/* Windows Sticky Notes Top Dropdown Popover */
+.note-menu-popover {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--note-border);
+  border-radius: 0 0 10px 10px;
+  background: var(--note-body-bg);
+  color: var(--note-text);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .note-menu-popover {
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 0.14s ease, translate 0.14s ease, display 0.14s ease, overlay 0.14s ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .note-menu-popover:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.1s;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+.note-color-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 40px;
+}
+
+.note-swatch-btn {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: filter 0.12s ease;
+}
+
+.note-swatch-btn:hover {
+  filter: brightness(0.94);
+}
+
+.note-menu-actions {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.note-menu-actions hr {
+  border: none;
+  border-top: 1px solid var(--note-border);
+  margin: 4px 2px;
+}
+
+.note-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--note-text);
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.note-menu-item::before {
+  content: "";
+  width: 14px;
+  flex: none;
+  text-align: center;
+}
+
+.note-menu-item[aria-checked="true"]::before {
+  content: "✓";
+}
+
+.note-menu-item .hint {
+  margin-inline-start: auto;
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.note-menu-item:hover,
+.note-menu-item:focus-visible {
+  background: var(--note-hover);
+  outline: none;
+}
+
+.note-menu-item.danger {
+  color: #c92a2a;
+}
+
+.note-shell[data-color="charcoal"] .note-menu-item.danger {
+  color: #ff8787;
+}
+
+/* Ephemeral sync whisper */
+.note-status {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  pointer-events: none;
+}

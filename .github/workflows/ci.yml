@@ -1,0 +1,79 @@
+name: CI & macOS Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-macos:
+    name: Test & Build DeskNote (macOS Apple Silicon)
+    runs-on: macos-latest
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_TERM_COLOR: always
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck & build frontend
+        run: |
+          npm run typecheck
+          npm run build
+
+      - name: Run Rust unit tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+
+      - name: Build macOS DeskNote.app bundle
+        run: npx tauri build --target aarch64-apple-darwin --bundles app -- --locked
+
+      - name: Package .app.zip and .dmg
+        run: |
+          set -euo pipefail
+          APP_PATH="src-tauri/target/aarch64-apple-darwin/release/bundle/macos/DeskNote.app"
+          mkdir -p release-assets
+          ditto -c -k --sequesterRsrc --keepParent "${APP_PATH}" "release-assets/DeskNote-macos-arm64.app.zip"
+
+          STAGE_DIR="$(mktemp -d)"
+          cp -R "${APP_PATH}" "${STAGE_DIR}/DeskNote.app"
+          ln -s /Applications "${STAGE_DIR}/Applications"
+          hdiutil create \
+            -volname "DeskNote" \
+            -srcfolder "${STAGE_DIR}" \
+            -ov -format UDZO \
+            "release-assets/DeskNote-macos-arm64.dmg"
+          rm -rf "${STAGE_DIR}"
+          ls -lh release-assets/
+
+      - name: Upload macOS build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeskNote-macos-arm64
+          path: release-assets/*
+          retention-days: 14
